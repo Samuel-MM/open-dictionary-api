@@ -1,0 +1,35 @@
+{
+  "name": "open-dictionary-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open English dictionary API built from Wiktionary data (Wiktextract dumps), served as static JSON.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "download": "node src/cli/download.ts",
+    "shard": "node src/cli/shard.ts",
+    "audio-meta": "node src/cli/audio-meta.ts",
+    "build:data": "node src/cli/build.ts",
+    "pipeline": "npm run shard && npm run audio-meta && npm run build:data",
+    "compat": "node src/cli/compat.ts",
+    "serve": "node src/cli/serve.ts",
+    "publish:r2": "node src/cli/publish.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0"
+  }
+}
