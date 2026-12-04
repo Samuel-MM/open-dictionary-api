@@ -1,0 +1,16 @@
+---
+import { Code } from 'astro:components';
+
+interface Props {
+  code: string;
+  lang: 'bash' | 'js' | 'json' | 'text' | 'diff';
+  label?: string;
+}
+
+const { code, lang, label } = Astro.props;
+---
+
+<figure class="flex min-w-0 flex-col gap-2">
+  {label && <figcaption class="label">{label}</figcaption>}
+  <Code code={code} lang={lang} themes={{ light: 'github-light', dark: 'github-dark' }} wrap={false} />
+</figure>

@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import '@fontsource/bowlby-one/400.css';
+@import '@fontsource/kalam/400.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  color-scheme: light;
+  --paper: #f7f6f2;
+  --ink: #1e2a3a;
+  --muted: #5f6672;
+  --line: #d9d6cd;
+  --line-strong: #8a8780;
+  --raised: #fbfaf7;
+  --code: #efede6;
+  --accent: #f2551f;
+  --accent-ink: #b9400f;
+  --peach: #f8c9b4;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #121b28;
+  --ink: #f3f1ea;
+  --muted: #a3adbb;
+  --line: #2d3b50;
+  --line-strong: #6f7e93;
+  --raised: #16212f;
+  --code: #0e1622;
+  --accent: #f2551f;
+  --accent-ink: #ff875c;
+  --peach: #6e2c17;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-raised: var(--raised);
+  --color-code: var(--code);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-peach: var(--peach);
+  --font-display: 'Bowlby One', 'Arial Black', sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-hand: 'Kalam', 'Comic Sans MS', cursive;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+
+  :not(pre) > code {
+    background: var(--code);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.05em 0.35em;
+    overflow-wrap: anywhere;
+  }
+
+  ::selection {
+    background: var(--peach);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.02;
+    color: var(--ink);
+    text-shadow: 0.07em 0.07em 0 var(--peach);
+    text-wrap: balance;
+  }
+
+  .label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+    color: var(--accent-ink);
+    line-height: 1.25;
+  }
+
+  .dotted {
+    border: 0;
+    border-top: 2px dotted var(--line);
+  }
+
+  .box {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .prose-copy code {
+    white-space: normal;
+  }
+
+  .astro-code {
+    background-color: var(--code) !important;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+
+  .astro-code code {
+    font-size: inherit;
+  }
+
+  [data-theme='dark'] .astro-code,
+  [data-theme='dark'] .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

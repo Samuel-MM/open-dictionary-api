@@ -19,7 +19,7 @@ no application server or database to slow down or go offline.
 
 | Route | Description |
 |---|---|
-| `GET /api/v2/entries/en/{word}` | Drop-in replacement for `api.dictionaryapi.dev`. Same fields, same order, same 404 body. |
+| `GET /api/v2/entries/en/{word}` | Drop-in replacement for `api.dictionaryapi.dev`. Same fields and order. The 404 response differs, see [Errors](#errors). |
 | `GET /api/v3/entries/en/{word}` | Full entry: every etymology, pronunciations by accent, audio with license and author, inflected forms, all senses with tags, examples and quotations, and every kind of relation. |
 | `GET /api/v3/translations/en/{word}` | Translations of the word into other languages, with part of speech and sense. |
 
@@ -127,7 +127,7 @@ The examples below are real responses for `hello`, shortened where marked with `
         }
       ],
       "rhymes": ["-ɛləʊ", "-əʊ"],
-      "homophones": ["hallow (salary–celery merger)"],
+      "homophones": ["hallow (salary-celery merger)"],
       "hyphenation": [],
       "wikipedia": ["Thomas Edison"],
       "partsOfSpeech": [
@@ -295,6 +295,25 @@ Only objects whose content changed are uploaded. The command reads these environ
 | `R2_SECRET_ACCESS_KEY` | Secret of the same token. |
 | `R2_BUCKET` | Bucket name. Defaults to `open-dictionary-api`. |
 | `PUBLISH_CONCURRENCY` | Parallel uploads. Defaults to `256`. |
+
+## Website
+
+The documentation site for [opendictionary.dev](https://opendictionary.dev) lives in `site/`. It is a static
+[Astro](https://astro.build) site in English, Spanish and Brazilian Portuguese, with a React playground that
+calls the live API. It has its own `package.json` and requires Node.js 24 or newer.
+
+```bash
+npm --prefix site install
+npm run site:dev      # local server on http://localhost:4321
+npm run site:check    # astro check and unit tests
+npm run site:build    # static output in site/dist
+```
+
+Pushes to `main` that touch `site/` build the site and deploy `site/dist` to the Cloudflare Pages project
+`open-dictionary-site` through `.github/workflows/site.yml`. The workflow needs the `CLOUDFLARE_API_TOKEN`
+and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+
+`npm --prefix site run og` regenerates the Open Graph image and the PNG icons in `site/public/`.
 
 ## Quality
 

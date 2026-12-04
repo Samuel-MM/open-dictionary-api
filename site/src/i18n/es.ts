@@ -1,0 +1,163 @@
+import type { Dict } from './en';
+
+export const es: Dict = {
+  meta: {
+    home: {
+      title: 'Open Dictionary API: API de diccionario de inglés gratis y sin clave',
+      description:
+        'API gratuita de diccionario de inglés con 1,36 millones de palabras, audio, etimologías y traducciones de Wiktionary. Sin clave de API ni registro. Alternativa directa a dictionaryapi.dev.',
+    },
+    docs: {
+      title: 'Referencia de la API: endpoints, errores y límites | Open Dictionary API',
+      description:
+        'Referencia de la API gratuita de diccionario de inglés: entradas v2 y v3, traducciones, reglas de palabras, manejo del 404, límite de peticiones, CORS, caché y licencias.',
+    },
+    notFound: {
+      title: 'Página no encontrada | Open Dictionary API',
+      description: 'Esta página no existe. Vuelve al inicio de Open Dictionary API o a la documentación.',
+    },
+    ogAlt: 'Open Dictionary API: una API de diccionario de inglés gratuita y sin clave',
+  },
+  nav: {
+    label: 'Principal',
+    home: 'Inicio',
+    docs: 'Documentación',
+    github: 'GitHub',
+    skip: 'Saltar al contenido',
+    language: 'Idioma',
+    theme: 'Cambiar entre tema claro y oscuro',
+  },
+  englishOnly: {
+    title: 'Solo en inglés',
+    text: 'La API y todo el contenido del diccionario están solo en inglés. Solo este sitio está traducido: palabras, definiciones y ejemplos se devuelven en inglés.',
+  },
+  hero: {
+    title: 'Una API de diccionario de inglés gratis',
+    lead: 'Definiciones, pronunciaciones, audio, etimologías y traducciones de palabras en inglés, a partir de Wiktionary. Gratis, sin clave de API y sin registro.',
+    docs: 'Leer la documentación',
+    github: 'Ver en GitHub',
+    facts: {
+      words: { value: '1,36 M', label: 'palabras y expresiones en inglés' },
+      audio: { value: '115 mil', label: 'audios con licencia y autor' },
+      translations: { value: '143 mil', label: 'palabras con traducciones' },
+      key: { value: 'Ninguna', label: 'clave de API o registro necesarios' },
+    },
+  },
+  playground: {
+    label: 'Pruébala',
+    annotation: 'elige una palabra y pulsa Buscar',
+    route: 'Ruta',
+    routes: {
+      v2: 'Entradas v2',
+      v3: 'Entradas v3',
+      translations: 'Traducciones',
+    },
+    routeHints: {
+      v2: 'La misma respuesta que dictionaryapi.dev.',
+      v3: 'Entrada completa con etimologías, audio y relaciones.',
+      translations: 'La palabra en cientos de otros idiomas.',
+    },
+    word: 'Palabra en inglés',
+    placeholder: 'Escribe una palabra en inglés',
+    submit: 'Buscar',
+    loading: 'Buscando',
+    examples: 'Ejemplos',
+    examplesNote: 'Son solo ejemplos. Puedes buscar cualquiera de las cerca de 1,36 millones de palabras y expresiones en inglés.',
+    status: 'Estado',
+    time: 'Tiempo',
+    requestUrl: 'URL de la petición',
+    curl: 'La misma petición con curl',
+    copy: 'Copiar',
+    copied: 'Copiado',
+    response: 'Respuesta',
+    showAll: 'Mostrar todo',
+    showLess: 'Mostrar menos',
+    hiddenLines: 'líneas más',
+    idle: 'Elige un ejemplo o escribe una palabra y pulsa Buscar.',
+    empty: 'Primero escribe una palabra.',
+    notFound: 'Esa palabra no está en el diccionario. Revisa la ortografía, usa un apóstrofo recto como en don\'t e inténtalo de nuevo.',
+    rateLimited: 'Demasiadas búsquedas en poco tiempo. Espera unos segundos e inténtalo de nuevo.',
+    failed: 'El diccionario no respondió como se esperaba. Inténtalo de nuevo en un momento.',
+    network: 'No se pudo conectar con el diccionario. Revisa tu conexión e inténtalo de nuevo.',
+  },
+  quickstart: {
+    title: 'Inicio rápido',
+    lead: 'Haz una petición GET. No hay nada que instalar ni claves que gestionar.',
+    terminal: 'Terminal',
+    javascript: 'JavaScript',
+  },
+  migration: {
+    titleStart: '¿Vienes de',
+    titleEnd: '?',
+    lead: 'La v2 mantiene las mismas rutas, campos y orden. Cambia el host y deja el resto de tu código igual.',
+    annotation: 'cambia solo el host',
+    note: 'Una diferencia: una palabra desconocida devuelve un 404 cuyo cuerpo no es JSON, así que revisa el código de estado en lugar de leer el cuerpo.',
+  },
+  how: {
+    title: 'Cómo funciona',
+    lead: 'Sin servidor de aplicación y sin base de datos. Cada palabra es un archivo JSON estático servido desde el borde.',
+    steps: {
+      source: { title: 'Wiktionary', text: 'Voluntarios escriben y revisan las entradas.' },
+      extract: { title: 'Wiktextract y kaikki.org', text: 'El volcado en inglés se convierte en datos estructurados.' },
+      build: { title: 'Compilación mensual', text: 'Cada palabra se regenera cada mes a partir del último volcado.' },
+      serve: { title: 'JSON estático en R2', text: 'Los archivos están detrás de una CDN y se guardan en caché 24 horas.' },
+    },
+  },
+  docsCta: {
+    title: 'Todo lo demás está en la documentación',
+    text: 'Endpoints, ejemplos de respuesta completos, reglas de palabras, errores, límite de peticiones y licencias en una sola página.',
+    link: 'Abrir la documentación',
+  },
+  docs: {
+    title: 'Referencia de la API',
+    lead: 'Tres rutas de solo lectura bajo un mismo host. Las respuestas son JSON en UTF-8.',
+    toc: 'En esta página',
+    baseUrl: 'URL base',
+    example: 'Ejemplo',
+    endpoints: {
+      title: 'Endpoints',
+      v2: 'Reemplazo directo de <code>api.dictionaryapi.dev</code>. Mismos campos, mismo orden.',
+      v3: 'Entrada completa: cada etimología, pronunciaciones por acento, audio con licencia y autor, formas flexionadas, acepciones con etiquetas, ejemplos y todo tipo de relaciones.',
+      translations: 'Traducciones de la palabra a otros idiomas, con categoría gramatical y sentido. Solo para <code>hello</code> hay 884.',
+      trimmed: 'Respuestas reales para <code>hello</code>, recortadas.',
+      shape: 'Los arrays siempre están presentes. Los campos opcionales se omiten cuando Wiktionary no tiene valor.',
+    },
+    words: {
+      title: 'Reglas de palabras',
+      case: 'No se distingue entre mayúsculas y minúsculas: <code>Hello</code>, <code>HELLO</code> y <code>hello</code> devuelven la misma entrada.',
+      apostrophe: 'Usa un apóstrofo recto, como en <code>don\'t</code>. Los apóstrofos tipográficos no se encuentran.',
+      spaces: 'Las expresiones de varias palabras usan un espacio normal codificado en la URL: <code>ice%20cream</code>.',
+    },
+    errors: {
+      title: 'Errores',
+      text: 'Una palabra desconocida devuelve HTTP 404. El cuerpo de un 404 es una página HTML, no JSON, y puede cambiar. Revisa siempre el código de estado antes de leer el cuerpo.',
+      compat: 'A diferencia de dictionaryapi.dev, v2 no devuelve un cuerpo JSON <code>No Definitions Found</code>.',
+    },
+    fairUse: {
+      title: 'Uso justo y límite de peticiones',
+      limit: 'Cada dirección IP puede hacer hasta 100 peticiones cada 10 segundos. No hay clave ni plan de pago.',
+      cache: 'Guarda las respuestas en caché de tu lado cuando puedas y envía un <code>User-Agent</code> descriptivo si haces muchas peticiones.',
+      dump: '¿Necesitas todo el conjunto de datos? Descarga el <a href="https://kaikki.org/dictionary/English/">volcado de kaikki.org</a> o genéralo con el <a href="https://github.com/Samuel-MM/open-dictionary-api">repositorio</a> en lugar de recorrer la API.',
+    },
+    cors: {
+      title: 'CORS y caché',
+      text: 'Las respuestas son <code>application/json; charset=utf-8</code>, aceptan cualquier origen (<code>Access-Control-Allow-Origin: *</code>) y se guardan en caché 24 horas, así que puedes llamar a la API directamente desde el navegador.',
+    },
+    license: {
+      title: 'Licencia y créditos',
+      data: 'El contenido del diccionario viene de Wiktionary, extraído por Wiktextract y publicado por kaikki.org, bajo CC BY-SA 4.0. Cada respuesta incluye la licencia y las URL de origen en Wiktionary.',
+      audio: 'Los audios vienen de Wikimedia Commons. Cada archivo tiene su propia licencia y autor, que se devuelven junto a él.',
+      code: 'El código de la API y de este sitio tiene licencia MIT.',
+    },
+  },
+  footer: {
+    data: 'Datos del diccionario de Wiktionary vía Wiktextract y kaikki.org, bajo CC BY-SA 4.0. Audio de Wikimedia Commons, cada archivo con su propia licencia.',
+    code: 'Código bajo licencia MIT.',
+  },
+  notFound: {
+    title: 'Página no encontrada',
+    text: 'Esta página no existe. Si buscabas una palabra, usa el área de pruebas de la página de inicio.',
+    home: 'Ir al inicio',
+    docs: 'Abrir la documentación',
+  },
+};

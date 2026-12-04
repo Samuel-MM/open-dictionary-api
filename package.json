@@ -19,7 +19,10 @@
     "publish:r2": "node src/cli/publish.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build",
+    "site:check": "npm --prefix site run check"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

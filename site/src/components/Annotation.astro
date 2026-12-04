@@ -1,0 +1,35 @@
+---
+interface Props {
+  text: string;
+  side?: 'left' | 'right';
+  class?: string;
+}
+
+const { text, side = 'right', class: className } = Astro.props;
+const left = side === 'left';
+---
+
+<div
+  class:list={[
+    'pointer-events-none relative z-10 flex items-start gap-1 select-none',
+    left ? 'flex-row-reverse justify-end' : 'justify-end',
+    className,
+  ]}
+>
+  <p class:list={['hand max-w-[16rem] pt-1 text-[1.05rem]', left ? 'text-left' : 'text-right']}>{text}</p>
+  <svg
+    class:list={['h-16 w-12 shrink-0 text-accent', left && '-scale-x-100']}
+    viewBox="0 0 48 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path d="M6 8c22 0 36 10 34 30-1 9-6 15-14 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+    ></path>
+    <path
+      d="M24 50l1.5 8.5L34 57"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+</div>

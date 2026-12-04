@@ -1,0 +1,31 @@
+---
+import Logo from '@/components/Logo.astro';
+import { pagePath, type Locale } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import { GITHUB_URL } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const link = 'underline decoration-line hover:decoration-accent';
+---
+
+<footer class="mt-24 border-t border-dotted border-line">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-muted sm:px-6 md:grid-cols-[1fr_auto]">
+    <div class="flex max-w-2xl flex-col gap-3">
+      <Logo />
+      <p>{t.footer.data}</p>
+      <p>{t.footer.code}</p>
+    </div>
+    <ul class="flex flex-col gap-1.5">
+      <li><a class={link} href={pagePath(locale, 'docs')}>{t.nav.docs}</a></li>
+      <li><a class={link} href={GITHUB_URL} rel="noopener">GitHub</a></li>
+      <li><a class={link} href="https://en.wiktionary.org" rel="noopener">Wiktionary</a></li>
+      <li><a class={link} href="https://kaikki.org" rel="noopener">kaikki.org</a></li>
+      <li><a class={link} href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a></li>
+    </ul>
+  </div>
+</footer>

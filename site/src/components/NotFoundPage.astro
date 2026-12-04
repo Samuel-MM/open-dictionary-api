@@ -1,0 +1,27 @@
+---
+import { buttonVariants } from '@/components/ui/button';
+import { pagePath, type Locale } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BaseLayout locale={locale} page="notFound" title={t.meta.notFound.title} description={t.meta.notFound.description}>
+  <section class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 pt-16 sm:px-6 lg:pt-24">
+    <p class="display text-[clamp(5rem,22vw,10rem)]" aria-hidden="true">404</p>
+    <h1 class="display text-[clamp(2rem,6vw,3rem)]">{t.notFound.title}</h1>
+    <p class="max-w-xl text-lg text-muted">{t.notFound.text}</p>
+    <div class="flex flex-wrap gap-3">
+      <a class={buttonVariants()} href={pagePath(locale, 'home')}>{t.notFound.home}</a>
+      <a class={buttonVariants({ variant: 'outline' })} href={pagePath(locale, 'docs')}
+        >{t.notFound.docs}</a
+      >
+    </div>
+  </section>
+</BaseLayout>

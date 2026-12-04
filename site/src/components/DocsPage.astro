@@ -1,0 +1,155 @@
+---
+import CodeBlock from '@/components/CodeBlock.astro';
+import EnglishOnly from '@/components/EnglishOnly.astro';
+import { notFoundExample, translationsExample, v2Example, v3Example, v3Shape } from '@/content/examples';
+import type { Locale } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { API_ORIGIN } from '@/lib/playground';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const d = t.docs;
+
+const toc = [
+  { id: 'endpoints', title: d.endpoints.title },
+  { id: 'word-rules', title: d.words.title },
+  { id: 'errors', title: d.errors.title },
+  { id: 'fair-use', title: d.fairUse.title },
+  { id: 'cors-cache', title: d.cors.title },
+  { id: 'license', title: d.license.title },
+];
+
+const endpoints = [
+  { id: 'v2', path: '/api/v2/entries/en/{word}', text: d.endpoints.v2, example: v2Example },
+  { id: 'v3', path: '/api/v3/entries/en/{word}', text: d.endpoints.v3, example: v3Example },
+  { id: 'translations', path: '/api/v3/translations/en/{word}', text: d.endpoints.translations, example: translationsExample },
+];
+
+const h2 = 'display scroll-mt-8 text-[clamp(1.75rem,4.5vw,2.5rem)]';
+const sectionClass = 'flex flex-col gap-5 border-t-2 border-dotted border-line pt-12';
+const copy = 'prose-copy max-w-[68ch] [&_a]:underline [&_a]:decoration-accent';
+---
+
+<BaseLayout locale={locale} page="docs" title={t.meta.docs.title} description={t.meta.docs.description}>
+  <div class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:pt-16">
+    <header class="flex flex-col gap-5">
+      <h1 class="display text-[clamp(2.5rem,8vw,4.25rem)]">{d.title}</h1>
+      <p class="max-w-2xl text-lg text-muted">{d.lead}</p>
+      <div class="flex flex-col gap-2">
+        <span class="label">{d.baseUrl}</span>
+        <code class="w-fit max-w-full rounded-lg border border-line bg-code px-3 py-2 font-mono text-sm break-all">
+          {API_ORIGIN}
+        </code>
+      </div>
+      <EnglishOnly locale={locale} class="max-w-2xl" />
+    </header>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-[12rem_minmax(0,1fr)]">
+      <nav aria-labelledby="toc-title" class="lg:sticky lg:top-8 lg:self-start">
+        <p id="toc-title" class="label mb-3">{d.toc}</p>
+        <ol class="flex flex-col gap-1.5 text-sm">
+          {
+            toc.map((item) => (
+              <li>
+                <a href={`#${item.id}`} class="text-muted hover:text-ink">
+                  {item.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="flex min-w-0 flex-col gap-16">
+        <section id="endpoints" class={sectionClass} aria-labelledby="endpoints-title">
+          <h2 id="endpoints-title" class={h2}>{d.endpoints.title}</h2>
+          <p class={copy} set:html={d.endpoints.trimmed} />
+          {
+            endpoints.map((endpoint) => (
+              <article id={`endpoint-${endpoint.id}`} class="flex min-w-0 flex-col gap-4 pt-4">
+                <h3 class="flex flex-wrap items-center gap-2 font-mono text-[0.9375rem] font-semibold break-all">
+                  <span class="rounded-md bg-ink px-2 py-0.5 text-xs text-paper">GET</span>
+                  {endpoint.path}
+                </h3>
+                <p class={copy} set:html={endpoint.text} />
+                <CodeBlock label={d.example} code={endpoint.example} lang="json" />
+                {endpoint.id === 'v3' && (
+                  <>
+                    <p class={copy}>{d.endpoints.shape}</p>
+                    <CodeBlock code={v3Shape} lang="text" />
+                  </>
+                )}
+              </article>
+            ))
+          }
+        </section>
+
+        <section id="word-rules" class={sectionClass} aria-labelledby="word-rules-title">
+          <h2 id="word-rules-title" class={h2}>{d.words.title}</h2>
+          <ul class="flex flex-col gap-3">
+            {
+              [d.words.case, d.words.apostrophe, d.words.spaces].map((rule) => (
+                <li class="flex gap-3">
+                  <span class="mt-2.5 size-1.5 shrink-0 bg-accent" aria-hidden="true" />
+                  <span class={copy} set:html={rule} />
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section id="errors" class={sectionClass} aria-labelledby="errors-title">
+          <h2 id="errors-title" class={h2}>{d.errors.title}</h2>
+          <p class={copy}>{d.errors.text}</p>
+          <p class={copy} set:html={d.errors.compat} />
+          <CodeBlock code={notFoundExample} lang="js" />
+        </section>
+
+        <section id="fair-use" class={sectionClass} aria-labelledby="fair-use-title">
+          <h2 id="fair-use-title" class={h2}>{d.fairUse.title}</h2>
+          <p class={copy}>{d.fairUse.limit}</p>
+          <p class={copy} set:html={d.fairUse.cache} />
+          <p class={copy} set:html={d.fairUse.dump} />
+        </section>
+
+        <section id="cors-cache" class={sectionClass} aria-labelledby="cors-cache-title">
+          <h2 id="cors-cache-title" class={h2}>{d.cors.title}</h2>
+          <p class={copy} set:html={d.cors.text} />
+        </section>
+
+        <section id="license" class={sectionClass} aria-labelledby="license-title">
+          <h2 id="license-title" class={h2}>{d.license.title}</h2>
+          <p class={copy}>{d.license.data}</p>
+          <p class={copy}>{d.license.audio}</p>
+          <p class={copy}>{d.license.code}</p>
+          <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <li><a class="underline decoration-accent" href="https://en.wiktionary.org" rel="noopener">Wiktionary</a></li>
+            <li>
+              <a class="underline decoration-accent" href="https://github.com/tatuylonen/wiktextract" rel="noopener"
+                >Wiktextract</a
+              >
+            </li>
+            <li><a class="underline decoration-accent" href="https://kaikki.org" rel="noopener">kaikki.org</a></li>
+            <li>
+              <a class="underline decoration-accent" href="https://commons.wikimedia.org" rel="noopener"
+                >Wikimedia Commons</a
+              >
+            </li>
+            <li>
+              <a
+                class="underline decoration-accent"
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                rel="license noopener">CC BY-SA 4.0</a
+              >
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
