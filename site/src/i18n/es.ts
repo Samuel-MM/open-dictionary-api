@@ -3,9 +3,9 @@ import type { Dict } from './en';
 export const es: Dict = {
   meta: {
     home: {
-      title: 'Open Dictionary API: API de diccionario de inglés gratis y sin clave',
+      title: 'Open Dictionary API: API de diccionario de inglés gratis y abierta',
       description:
-        'API gratuita de diccionario de inglés con 1,36 millones de palabras, audio, etimologías y traducciones de Wiktionary. Sin clave de API ni registro. Alternativa directa a dictionaryapi.dev.',
+        'API de diccionario abierta y gratis para inglés: 1,36 millones de palabras con definiciones, audio, etimologías y traducciones de Wiktionary. Sin clave de API ni registro. Alternativa directa a dictionaryapi.dev.',
     },
     docs: {
       title: 'Referencia de la API: endpoints, errores y límites | Open Dictionary API',
@@ -32,8 +32,8 @@ export const es: Dict = {
     text: 'La API y todo el contenido del diccionario están solo en inglés. Solo este sitio está traducido: palabras, definiciones y ejemplos se devuelven en inglés.',
   },
   hero: {
-    title: 'Una API de diccionario de inglés gratis',
-    lead: 'Definiciones, pronunciaciones, audio, etimologías y traducciones de palabras en inglés, a partir de Wiktionary. Gratis, sin clave de API y sin registro.',
+    title: 'La API de diccionario abierta y gratis para inglés',
+    lead: 'Definiciones, pronunciaciones, audio, etimologías y traducciones de 1,36 millones de palabras en inglés, a partir de Wiktionary. Sin clave de API, sin registro y compatible con dictionaryapi.dev.',
     docs: 'Leer la documentación',
     github: 'Ver en GitHub',
     facts: {
@@ -45,7 +45,6 @@ export const es: Dict = {
   },
   playground: {
     label: 'Pruébala',
-    annotation: 'elige una palabra y pulsa Buscar',
     route: 'Ruta',
     routes: {
       v2: 'Entradas v2',
@@ -90,7 +89,6 @@ export const es: Dict = {
     titleStart: '¿Vienes de',
     titleEnd: '?',
     lead: 'La v2 mantiene las mismas rutas, campos y orden. Cambia el host y deja el resto de tu código igual.',
-    annotation: 'cambia solo el host',
     note: 'Una diferencia: una palabra desconocida devuelve un 404 cuyo cuerpo no es JSON, así que revisa el código de estado en lugar de leer el cuerpo.',
   },
   how: {
@@ -107,6 +105,36 @@ export const es: Dict = {
     title: 'Todo lo demás está en la documentación',
     text: 'Endpoints, ejemplos de respuesta completos, reglas de palabras, errores, límite de peticiones y licencias en una sola página.',
     link: 'Abrir la documentación',
+  },
+  faq: {
+    title: 'Preguntas frecuentes',
+    items: {
+      free: {
+        question: '¿La Open Dictionary API es realmente gratis?',
+        answer:
+          'Sí. Todas las rutas son gratis, sin clave de API, sin registro y sin plan de pago. El único límite es de uso justo: hasta 100 peticiones cada 10 segundos por dirección IP.',
+      },
+      alternative: {
+        question: '¿Puedo usarla en lugar de la Free Dictionary API de dictionaryapi.dev?',
+        answer:
+          'Sí. La ruta v2 devuelve los mismos campos en el mismo orden que dictionaryapi.dev, así que solo cambias el host. La única diferencia es el 404 de palabras desconocidas, cuyo cuerpo no es JSON.',
+      },
+      source: {
+        question: '¿De dónde vienen los datos del diccionario?',
+        answer:
+          'De Wiktionary, extraídos por Wiktextract y publicados por kaikki.org. Los datos se regeneran cada mes a partir del último volcado y se comparten bajo CC BY-SA 4.0.',
+      },
+      languages: {
+        question: '¿Incluye otros idiomas además del inglés?',
+        answer:
+          'El diccionario cubre solo palabras en inglés. La ruta de traducciones da cada palabra inglesa en cientos de otros idiomas.',
+      },
+      browser: {
+        question: '¿Puedo llamar a la API directamente desde el navegador?',
+        answer:
+          'Sí. Todas las respuestas permiten cualquier origen por CORS, así que un fetch simple funciona desde cualquier página sin proxy.',
+      },
+    },
   },
   docs: {
     title: 'Referencia de la API',

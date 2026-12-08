@@ -1,9 +1,9 @@
 export const en = {
   meta: {
     home: {
-      title: 'Open Dictionary API: free English dictionary API, no key needed',
+      title: 'Open Dictionary API: a free dictionary API for English, no key',
       description:
-        'Free English dictionary API with 1.36 million words, audio, etymologies and translations from Wiktionary. No API key, no sign up. A drop-in dictionaryapi.dev alternative.',
+        'Open and free dictionary API for English: 1.36 million words with definitions, audio, etymologies and translations from Wiktionary. No API key, no sign up. A drop-in dictionaryapi.dev alternative.',
     },
     docs: {
       title: 'API reference: endpoints, errors and limits | Open Dictionary API',
@@ -30,8 +30,8 @@ export const en = {
     text: 'The API and all dictionary content are in English. Words, definitions and examples come back in English.',
   },
   hero: {
-    title: 'A free English dictionary API',
-    lead: 'Definitions, pronunciations, audio, etymologies and translations for English words, built from Wiktionary. Free to use, no API key, no sign up.',
+    title: 'The open, free dictionary API for English',
+    lead: 'Definitions, pronunciations, audio, etymologies and translations for 1.36 million English words, built from Wiktionary. No API key, no sign up, and a drop-in replacement for dictionaryapi.dev.',
     docs: 'Read the docs',
     github: 'View on GitHub',
     facts: {
@@ -43,7 +43,6 @@ export const en = {
   },
   playground: {
     label: 'Try it',
-    annotation: 'pick a word and press Look up',
     route: 'Route',
     routes: {
       v2: 'v2 entries',
@@ -88,7 +87,6 @@ export const en = {
     titleStart: 'Coming from',
     titleEnd: '?',
     lead: 'The v2 route keeps the same paths, fields and order. Change the host and keep the rest of your code.',
-    annotation: 'change only the host',
     note: 'One difference: an unknown word returns a 404 whose body is not JSON, so check the status code instead of reading the body.',
   },
   how: {
@@ -105,6 +103,36 @@ export const en = {
     title: 'Everything else is in the docs',
     text: 'Endpoints, full response examples, word rules, errors, rate limit and licenses on one page.',
     link: 'Open the docs',
+  },
+  faq: {
+    title: 'Frequently asked questions',
+    items: {
+      free: {
+        question: 'Is the Open Dictionary API really free?',
+        answer:
+          'Yes. Every route is free, with no API key, no sign up and no paid plan. The only limit is fair use: up to 100 requests every 10 seconds from each IP address.',
+      },
+      alternative: {
+        question: 'Can I use it instead of the Free Dictionary API at dictionaryapi.dev?',
+        answer:
+          'Yes. The v2 route returns the same fields in the same order as dictionaryapi.dev, so you only change the host. The one difference is the 404 for unknown words, whose body is not JSON.',
+      },
+      source: {
+        question: 'Where does the dictionary data come from?',
+        answer:
+          'From Wiktionary, extracted by Wiktextract and published by kaikki.org. The data is rebuilt every month from the latest dump and shared under CC BY-SA 4.0.',
+      },
+      languages: {
+        question: 'Does it cover languages other than English?',
+        answer:
+          'The dictionary covers English words only. The translations route gives each English word in hundreds of other languages.',
+      },
+      browser: {
+        question: 'Can I call the API straight from the browser?',
+        answer:
+          'Yes. Every response allows any origin through CORS, so a plain fetch works from any web page without a proxy.',
+      },
+    },
   },
   docs: {
     title: 'API reference',

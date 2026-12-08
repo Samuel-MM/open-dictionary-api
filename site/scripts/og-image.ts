@@ -7,8 +7,10 @@ import { inflateSync } from 'node:zlib';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const publicDir = join(root, 'public');
 const fontFiles = [
-  '@fontsource/bowlby-one/files/bowlby-one-latin-400-normal.woff',
-  '@fontsource/kalam/files/kalam-latin-400-normal.woff',
+  '@fontsource/newsreader/files/newsreader-latin-500-normal.woff',
+  '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff',
+  '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff',
+  '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-400-normal.woff',
 ].map((file) => join(root, 'node_modules', file));
 
 function woffToSfnt(woff: Buffer): Buffer {
@@ -69,51 +71,43 @@ process.env.FONTCONFIG_FILE = fontsConf;
 
 const { default: sharp } = await import('sharp');
 
-const ink = '#1e2a3a';
-const paper = '#f7f6f2';
-const accent = '#f2551f';
-const peach = '#f8c9b4';
-const muted = '#6b7280';
-const line = '#d9d6cd';
+const ink = '#15171c';
+const paper = '#ffffff';
+const accent = '#2b59c3';
+const dot = '#6f93f0';
+const muted = '#5d6270';
+const line = '#e4e6ea';
+const serif = 'Newsreader Medium';
+const sans = 'IBM Plex Sans';
+const mono = 'IBM Plex Mono';
 
-function heading(text: string, x: number, y: number): string {
-  const attrs = `x="${x}" font-family="Bowlby One" font-size="88"`;
-  return `<text ${attrs} y="${y + 7}" dx="7" fill="${peach}">${text}</text><text ${attrs} y="${y}" fill="${ink}">${text}</text>`;
-}
+const mark = `<rect width="32" height="32" rx="7" fill="${ink}"/>
+  <path d="M9 23.5 13.6 8.5M18.4 23.5 23 8.5" stroke="${paper}" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="16" cy="16" r="2.1" fill="${dot}"/>`;
 
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${paper}"/>
-  <g transform="translate(80 72)">
-    <rect x="0" y="0" width="40" height="40" rx="9" fill="none" stroke="${ink}" stroke-width="3"/>
-    <path d="M10 13h20M10 20h20M10 27h11" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
-    <rect x="26" y="24" width="8" height="8" fill="${accent}"/>
-    <text x="58" y="29" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3" fill="${muted}">OPENDICTIONARY.DEV</text>
-  </g>
-  ${heading('A free English', 80, 245)}
-  ${heading('dictionary API', 80, 345)}
-  <line x1="80" y1="400" x2="1120" y2="400" stroke="${line}" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
-  <rect x="80" y="438" width="660" height="88" rx="14" fill="#fbfaf7" stroke="${line}" stroke-width="2"/>
-  <rect x="104" y="466" width="62" height="32" rx="6" fill="${ink}"/>
-  <text x="135" y="489" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="18" font-weight="700" fill="${paper}">GET</text>
-  <text x="184" y="491" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="24" fill="${ink}">/api/v3/entries/en/hello</text>
-  <text x="780" y="470" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="24" fill="${ink}">1.36 million words</text>
-  <text x="780" y="504" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="24" fill="${ink}">Audio and translations</text>
-  <text x="780" y="538" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="24" fill="${ink}">From Wiktionary</text>
-  <rect x="762" y="459" width="8" height="8" fill="${accent}"/>
-  <rect x="762" y="493" width="8" height="8" fill="${accent}"/>
-  <rect x="762" y="527" width="8" height="8" fill="${accent}"/>
-  <text x="1110" y="118" text-anchor="end" font-family="Kalam" font-size="34" fill="#b9400f">no key, no sign up</text>
-  <path d="M1070 138C1110 300 920 390 726 430" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M738 416l-12 14 16 5" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(80 72) scale(1.5)">${mark}</g>
+  <text x="140" y="106" font-family="${serif}" font-size="34" fill="${ink}">Open Dictionary</text>
+  <text x="80" y="214" font-family="${mono}" font-size="24" fill="${muted}">/ˈoʊpən ˈdɪkʃəˌnɛri/  ·  noun, API</text>
+  <text x="76" y="316" font-family="${serif}" font-size="84" letter-spacing="-1.5" fill="${ink}">The open, free dictionary</text>
+  <text x="76" y="410" font-family="${serif}" font-size="84" letter-spacing="-1.5" fill="${ink}">API for English</text>
+  <line x1="80" y1="470" x2="1120" y2="470" stroke="${line}" stroke-width="2"/>
+  <text x="80" y="536" font-family="${mono}" font-size="26" fill="${ink}"><tspan fill="${accent}">GET</tspan> api.opendictionary.dev/api/v3/entries/en/hello</text>
+  <text x="1120" y="582" text-anchor="end" font-family="${sans}" font-size="22" fill="${muted}">1.36M words  ·  no API key  ·  from Wiktionary</text>
 </svg>`;
 
 const icon = (size: number) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="${paper}"/>
-  <rect x="2" y="2" width="28" height="28" rx="7" fill="${paper}" stroke="${ink}" stroke-width="2.4"/>
-  <path d="M9 11h14M9 16h14M9 21h7" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-  <rect x="20.5" y="18.5" width="6" height="6" fill="${accent}"/>
+  ${mark}
+</svg>`;
+
+const touchIcon = (size: number) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="${ink}"/>
+  <path d="M9 23.5 13.6 8.5M18.4 23.5 23 8.5" stroke="${paper}" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="16" cy="16" r="2.1" fill="${dot}"/>
 </svg>`;
 
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(join(publicDir, 'og.png'));
 await sharp(Buffer.from(icon(48))).png().toFile(join(publicDir, 'favicon-48.png'));
-await sharp(Buffer.from(icon(180))).png().toFile(join(publicDir, 'apple-touch-icon.png'));
+await sharp(Buffer.from(touchIcon(180))).png().toFile(join(publicDir, 'apple-touch-icon.png'));
+await sharp(Buffer.from(touchIcon(512))).png().toFile(join(publicDir, 'logo-512.png'));

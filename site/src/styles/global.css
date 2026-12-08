@@ -1,37 +1,39 @@
 @import 'tailwindcss';
-@import '@fontsource/bowlby-one/400.css';
-@import '@fontsource/kalam/400.css';
-@import '@fontsource-variable/inter/wght.css';
-@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 :root {
   color-scheme: light;
-  --paper: #f7f6f2;
-  --ink: #1e2a3a;
-  --muted: #5f6672;
-  --line: #d9d6cd;
-  --line-strong: #8a8780;
-  --raised: #fbfaf7;
-  --code: #efede6;
-  --accent: #f2551f;
-  --accent-ink: #b9400f;
-  --peach: #f8c9b4;
+  --paper: #ffffff;
+  --ink: #15171c;
+  --muted: #5d6270;
+  --line: #e4e6ea;
+  --line-strong: #9aa0ab;
+  --raised: #fafafb;
+  --code: #f4f5f7;
+  --accent: #2b59c3;
+  --accent-ink: #1f46a3;
+  --peach: #dfe7f8;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --paper: #121b28;
-  --ink: #f3f1ea;
-  --muted: #a3adbb;
-  --line: #2d3b50;
-  --line-strong: #6f7e93;
-  --raised: #16212f;
-  --code: #0e1622;
-  --accent: #f2551f;
-  --accent-ink: #ff875c;
-  --peach: #6e2c17;
+  --paper: #0f1115;
+  --ink: #eceef2;
+  --muted: #9ba1ad;
+  --line: #262a33;
+  --line-strong: #5b616d;
+  --raised: #14171c;
+  --code: #171a20;
+  --accent: #7b9cf0;
+  --accent-ink: #9db6f5;
+  --peach: #233256;
 }
 
 @theme inline {
@@ -45,10 +47,9 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-peach: var(--peach);
-  --font-display: 'Bowlby One', 'Arial Black', sans-serif;
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --font-hand: 'Kalam', 'Comic Sans MS', cursive;
+  --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 @layer base {
@@ -100,31 +101,23 @@
 @layer components {
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: 0.005em;
-    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
     color: var(--ink);
-    text-shadow: 0.07em 0.07em 0 var(--peach);
     text-wrap: balance;
   }
 
   .label {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
     color: var(--muted);
-  }
-
-  .hand {
-    font-family: var(--font-hand);
-    color: var(--accent-ink);
-    line-height: 1.25;
   }
 
   .dotted {
     border: 0;
-    border-top: 2px dotted var(--line);
+    border-top: 1px solid var(--line);
   }
 
   .box {

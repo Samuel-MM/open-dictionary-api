@@ -1,14 +1,13 @@
 ---
-import Annotation from '@/components/Annotation.astro';
 import CodeBlock from '@/components/CodeBlock.astro';
 import EnglishOnly from '@/components/EnglishOnly.astro';
 import Playground from '@/components/playground/Playground';
 import { buttonVariants } from '@/components/ui/button';
 import { curlExample, fetchExample } from '@/content/examples';
-import { absoluteUrl, pagePath, type Locale } from '@/i18n/routes';
+import { HREFLANG, absoluteUrl, pagePath, type Locale } from '@/i18n/routes';
 import { useTranslations } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { GITHUB_URL, SITE_NAME } from '@/lib/site';
+import { GITHUB_URL, LOGO_IMAGE, SITE_NAME } from '@/lib/site';
 
 interface Props {
   locale: Locale;
@@ -19,71 +18,102 @@ const t = useTranslations(locale);
 
 const facts = [t.hero.facts.words, t.hero.facts.audio, t.hero.facts.translations, t.hero.facts.key];
 
-const steps = [
-  { ...t.how.steps.source, icon: 'M3 5.5A1.5 1.5 0 0 1 4.5 4H11v16H4.5A1.5 1.5 0 0 1 3 18.5ZM21 5.5A1.5 1.5 0 0 0 19.5 4H13v16h6.5a1.5 1.5 0 0 0 1.5-1.5Z' },
-  { ...t.how.steps.extract, icon: 'M8 4H6a2 2 0 0 0-2 2v4l-1.5 2L4 14v4a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v4l1.5 2-1.5 2v4a2 2 0 0 1-2 2h-2' },
-  { ...t.how.steps.build, icon: 'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM4 10h16M8 3v4M16 3v4' },
-  { ...t.how.steps.serve, icon: 'M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9ZM10 14h4' },
-];
+const steps = [t.how.steps.source, t.how.steps.extract, t.how.steps.build, t.how.steps.serve];
+
+const faqs = Object.values(t.faq.items);
+
+const homeUrl = absoluteUrl(pagePath(locale, 'home'));
+const rootUrl = absoluteUrl('/');
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebAPI',
-  name: SITE_NAME,
-  description: t.meta.home.description,
-  url: absoluteUrl(pagePath(locale, 'home')),
-  documentation: absoluteUrl(pagePath(locale, 'docs')),
-  inLanguage: 'en',
-  isAccessibleForFree: true,
-  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
-  sameAs: [GITHUB_URL],
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  provider: { '@type': 'Organization', name: SITE_NAME, url: 'https://opendictionary.dev/' },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${rootUrl}#website`,
+      name: SITE_NAME,
+      alternateName: ['Open Dictionary', 'opendictionary.dev'],
+      url: rootUrl,
+      inLanguage: HREFLANG[locale],
+      publisher: { '@id': `${rootUrl}#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${rootUrl}#organization`,
+      name: SITE_NAME,
+      url: rootUrl,
+      logo: absoluteUrl(LOGO_IMAGE),
+      sameAs: [GITHUB_URL],
+    },
+    {
+      '@type': 'WebAPI',
+      '@id': `${rootUrl}#api`,
+      name: SITE_NAME,
+      description: t.meta.home.description,
+      url: homeUrl,
+      documentation: absoluteUrl(pagePath(locale, 'docs')),
+      termsOfService: absoluteUrl(pagePath(locale, 'docs')),
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      sameAs: [GITHUB_URL],
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      provider: { '@id': `${rootUrl}#organization` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${homeUrl}#faq`,
+      inLanguage: HREFLANG[locale],
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ],
 };
 
 const section = 'mx-auto max-w-6xl px-4 sm:px-6';
-const h2 = 'display text-[clamp(2rem,5.5vw,3.25rem)]';
+const divider = 'border-t border-line pt-16';
+const h2 = 'display text-[clamp(1.875rem,4.5vw,2.75rem)]';
 ---
 
 <BaseLayout locale={locale} page="home" title={t.meta.home.title} description={t.meta.home.description} jsonLd={jsonLd}>
-  <section class:list={[section, 'pt-12 pb-20 lg:pt-20']}>
-    <div class="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
+  <section class:list={[section, 'pt-14 pb-20 lg:pt-24']}>
+    <div class="grid items-start gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
       <div class="flex flex-col gap-7">
-        <h1 class="display text-[clamp(2.5rem,7.5vw,4.1rem)]">{t.hero.title}</h1>
+        <p class="font-mono text-sm text-muted" lang="en">
+          <span class="text-ink">/ˈoʊpən ˈdɪkʃəˌnɛri/</span>
+          <span class="mx-1.5 text-line-strong" aria-hidden="true">·</span>
+          <span>noun, API</span>
+        </p>
+        <h1 class="display text-[clamp(2.5rem,6.5vw,4rem)]">{t.hero.title}</h1>
         <p class="max-w-xl text-lg text-muted">{t.hero.lead}</p>
         <div class="flex flex-wrap gap-3">
           <a class={buttonVariants()} href={pagePath(locale, 'docs')}>{t.hero.docs}</a>
-          <a class={buttonVariants({ variant: 'outline' })} href={GITHUB_URL} rel="noopener"
-            >{t.hero.github}</a
-          >
+          <a class={buttonVariants({ variant: 'outline' })} href={GITHUB_URL} rel="noopener">{t.hero.github}</a>
         </div>
         <EnglishOnly locale={locale} class="max-w-xl" />
-        <dl class="grid grid-cols-2 gap-x-6 gap-y-5 border-t-2 border-dotted border-line pt-6">
+        <dl class="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6">
           {
             facts.map((fact) => (
               <div class="flex flex-col gap-0.5">
                 <dt class="order-2 text-sm text-muted">{fact.label}</dt>
-                <dd class="order-1 font-display text-2xl text-ink">{fact.value}</dd>
+                <dd class="order-1 font-display text-3xl font-medium text-ink">{fact.value}</dd>
               </div>
             ))
           }
         </dl>
       </div>
-      <div class="flex min-w-0 flex-col">
-        <Annotation text={t.playground.annotation} class="-mb-5 pr-4 sm:pr-10" />
-        <div class="box bg-raised p-4 sm:p-6">
-          <p class="label mb-4 flex items-center gap-2">
-            <span class="inline-block size-1.5 bg-accent" aria-hidden="true"></span>
-            {t.playground.label}
-          </p>
-          <Playground client:visible copy={t.playground} />
-        </div>
+      <div class="box min-w-0 bg-raised p-4 sm:p-6">
+        <p class="label mb-4">{t.playground.label}</p>
+        <Playground client:visible copy={t.playground} />
       </div>
     </div>
   </section>
 
   <section class:list={[section, 'py-16']} aria-labelledby="quick-start">
-    <div class="border-t-2 border-dotted border-line pt-16">
+    <div class={divider}>
       <h2 id="quick-start" class={h2}>{t.quickstart.title}</h2>
       <p class="mt-4 max-w-2xl text-lg text-muted">{t.quickstart.lead}</p>
       <div class="mt-10 grid gap-6 lg:grid-cols-2">
@@ -94,9 +124,9 @@ const h2 = 'display text-[clamp(2rem,5.5vw,3.25rem)]';
   </section>
 
   <section class:list={[section, 'py-16']} aria-labelledby="migration">
-    <div class="flex flex-col gap-10 border-t-2 border-dotted border-line pt-16">
+    <div class:list={[divider, 'flex flex-col gap-10']}>
       <div class="flex flex-col gap-4">
-        <h2 id="migration" class="display text-[clamp(1.5rem,7vw,3.25rem)]">
+        <h2 id="migration" class={h2}>
           {t.migration.titleStart}{' '}<span class="whitespace-nowrap">dictionaryapi</span><wbr /><span
             class="whitespace-nowrap">.dev{t.migration.titleEnd}</span
           >
@@ -104,7 +134,6 @@ const h2 = 'display text-[clamp(2rem,5.5vw,3.25rem)]';
         <p class="max-w-2xl text-lg text-muted">{t.migration.lead}</p>
       </div>
       <div class="flex max-w-3xl min-w-0 flex-col">
-        <Annotation text={t.migration.annotation} side="left" class="-mb-4 pl-24 sm:pl-32" />
         <div class="box overflow-x-auto bg-code px-5 py-4 font-mono text-[0.8125rem] leading-loose" lang="en">
           <p class="whitespace-nowrap">
             <span class="text-muted select-none" aria-hidden="true">- </span>https://<del
@@ -113,7 +142,7 @@ const h2 = 'display text-[clamp(2rem,5.5vw,3.25rem)]';
           </p>
           <p class="whitespace-nowrap">
             <span class="text-muted select-none" aria-hidden="true">+ </span>https://<ins
-              class="rounded bg-accent/15 px-1 font-semibold text-accent-ink no-underline">api.opendictionary.dev</ins
+              class="rounded bg-accent/12 px-1 font-medium text-accent-ink no-underline">api.opendictionary.dev</ins
             >/api/v2/entries/en/hello
           </p>
         </div>
@@ -123,36 +152,16 @@ const h2 = 'display text-[clamp(2rem,5.5vw,3.25rem)]';
   </section>
 
   <section class:list={[section, 'py-16']} aria-labelledby="how-it-works">
-    <div class="border-t-2 border-dotted border-line pt-16">
+    <div class={divider}>
       <h2 id="how-it-works" class={h2}>{t.how.title}</h2>
       <p class="mt-4 max-w-2xl text-lg text-muted">{t.how.lead}</p>
-      <ol class="mt-10 grid gap-8 lg:grid-cols-4 lg:gap-6">
+      <ol class="mt-10 grid gap-px overflow-hidden rounded-[10px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {
           steps.map((step, index) => (
-            <li class="box relative flex flex-col gap-3 bg-raised p-5">
-              <div class="flex items-center justify-between">
-                <span class="label">#0{index + 1}</span>
-                <svg
-                  class="size-6 text-ink"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d={step.icon} />
-                </svg>
-              </div>
-              <h3 class="text-lg font-semibold">{step.title}</h3>
+            <li class="flex flex-col gap-2 bg-paper p-6">
+              <span class="font-mono text-xs text-muted">0{index + 1}</span>
+              <h3 class="text-base font-semibold">{step.title}</h3>
               <p class="text-sm text-muted">{step.text}</p>
-              {index < steps.length - 1 && (
-                <span aria-hidden="true">
-                  <span class="absolute top-full left-8 h-8 w-px bg-accent/50 lg:top-10 lg:left-full lg:h-px lg:w-6" />
-                  <span class="absolute top-[calc(100%+0.8rem)] left-[1.85rem] size-1.5 bg-accent lg:top-[2.3rem] lg:left-[calc(100%+0.55rem)]" />
-                </span>
-              )}
             </li>
           ))
         }
@@ -160,9 +169,25 @@ const h2 = 'display text-[clamp(2rem,5.5vw,3.25rem)]';
     </div>
   </section>
 
+  <section class:list={[section, 'py-16']} aria-labelledby="faq">
+    <div class:list={[divider, 'grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]']}>
+      <h2 id="faq" class={h2}>{t.faq.title}</h2>
+      <dl class="flex flex-col divide-y divide-line border-y border-line">
+        {
+          faqs.map((faq) => (
+            <div class="flex flex-col gap-2 py-6">
+              <dt class="text-lg font-semibold text-ink">{faq.question}</dt>
+              <dd class="max-w-[68ch] text-muted">{faq.answer}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
   <section class:list={[section, 'py-16']} aria-labelledby="docs-cta">
     <div class="box flex flex-col items-start gap-5 bg-raised p-6 sm:p-10">
-      <h2 id="docs-cta" class="display text-[clamp(1.75rem,4.5vw,2.5rem)]">{t.docsCta.title}</h2>
+      <h2 id="docs-cta" class="display text-[clamp(1.75rem,4vw,2.25rem)]">{t.docsCta.title}</h2>
       <p class="max-w-2xl text-muted">{t.docsCta.text}</p>
       <a class={buttonVariants()} href={pagePath(locale, 'docs')}>{t.docsCta.link}</a>
     </div>

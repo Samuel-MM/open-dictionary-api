@@ -3,9 +3,9 @@ import type { Dict } from './en';
 export const ptBr: Dict = {
   meta: {
     home: {
-      title: 'Open Dictionary API: API de dicionário de inglês grátis e sem chave',
+      title: 'Open Dictionary API: API de dicionário de inglês grátis e aberta',
       description:
-        'API gratuita de dicionário de inglês com 1,36 milhão de palavras, áudio, etimologias e traduções do Wiktionary. Sem chave de API e sem cadastro. Alternativa direta ao dictionaryapi.dev.',
+        'API de dicionário aberta e grátis para inglês: 1,36 milhão de palavras com definições, áudio, etimologias e traduções do Wiktionary. Sem chave de API e sem cadastro. Alternativa direta ao dictionaryapi.dev.',
     },
     docs: {
       title: 'Referência da API: endpoints, erros e limites | Open Dictionary API',
@@ -32,8 +32,8 @@ export const ptBr: Dict = {
     text: 'A API e todo o conteúdo do dicionário estão somente em inglês. Só este site é traduzido: palavras, definições e exemplos voltam em inglês.',
   },
   hero: {
-    title: 'Uma API de dicionário de inglês grátis',
-    lead: 'Definições, pronúncias, áudio, etimologias e traduções de palavras em inglês, a partir do Wiktionary. Grátis, sem chave de API e sem cadastro.',
+    title: 'A API de dicionário aberta e grátis para inglês',
+    lead: 'Definições, pronúncias, áudio, etimologias e traduções de 1,36 milhão de palavras em inglês, a partir do Wiktionary. Sem chave de API, sem cadastro e compatível com o dictionaryapi.dev.',
     docs: 'Ler a documentação',
     github: 'Ver no GitHub',
     facts: {
@@ -45,7 +45,6 @@ export const ptBr: Dict = {
   },
   playground: {
     label: 'Experimente',
-    annotation: 'escolha uma palavra e clique em Buscar',
     route: 'Rota',
     routes: {
       v2: 'Entradas v2',
@@ -90,7 +89,6 @@ export const ptBr: Dict = {
     titleStart: 'Vindo do',
     titleEnd: '?',
     lead: 'A rota v2 mantém os mesmos caminhos, campos e ordem. Troque o host e mantenha o resto do seu código.',
-    annotation: 'troque só o host',
     note: 'Uma diferença: uma palavra desconhecida retorna 404 com um corpo que não é JSON, então confira o código de status em vez de ler o corpo.',
   },
   how: {
@@ -107,6 +105,36 @@ export const ptBr: Dict = {
     title: 'Todo o resto está na documentação',
     text: 'Endpoints, exemplos completos de resposta, regras de palavras, erros, limite de requisições e licenças numa página só.',
     link: 'Abrir a documentação',
+  },
+  faq: {
+    title: 'Perguntas frequentes',
+    items: {
+      free: {
+        question: 'A Open Dictionary API é mesmo grátis?',
+        answer:
+          'Sim. Todas as rotas são grátis, sem chave de API, sem cadastro e sem plano pago. O único limite é de uso justo: até 100 requisições a cada 10 segundos por endereço IP.',
+      },
+      alternative: {
+        question: 'Posso usar no lugar da Free Dictionary API do dictionaryapi.dev?',
+        answer:
+          'Sim. A rota v2 devolve os mesmos campos na mesma ordem do dictionaryapi.dev, então basta trocar o host. A única diferença é o 404 de palavras desconhecidas, cujo corpo não é JSON.',
+      },
+      source: {
+        question: 'De onde vêm os dados do dicionário?',
+        answer:
+          'Do Wiktionary, extraídos pelo Wiktextract e publicados pelo kaikki.org. Os dados são refeitos todo mês a partir do dump mais recente e compartilhados sob CC BY-SA 4.0.',
+      },
+      languages: {
+        question: 'Tem outros idiomas além do inglês?',
+        answer:
+          'O dicionário cobre só palavras em inglês. A rota de traduções dá cada palavra inglesa em centenas de outros idiomas.',
+      },
+      browser: {
+        question: 'Posso chamar a API direto do navegador?',
+        answer:
+          'Sim. Todas as respostas liberam qualquer origem por CORS, então um fetch simples funciona em qualquer página sem proxy.',
+      },
+    },
   },
   docs: {
     title: 'Referência da API',

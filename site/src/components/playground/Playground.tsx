@@ -227,14 +227,14 @@ export default function Playground({ copy }: { copy: Copy }) {
               className={
                 result
                   ? 'rounded-lg border border-accent/40 bg-accent/5 px-4 py-3 text-sm'
-                  : 'rounded-lg border border-dashed border-line px-4 py-3 text-sm text-muted'
+                  : 'rounded-lg border border-line bg-paper px-4 py-3 text-sm text-muted'
               }
             >
               {message}
             </p>
           )}
           {view.state === 'loading' && (
-            <p className="rounded-lg border border-dashed border-line px-4 py-3 text-sm text-muted">{copy.loading}</p>
+            <p className="rounded-lg border border-line bg-paper px-4 py-3 text-sm text-muted">{copy.loading}</p>
           )}
         </div>
         {view.state === 'done' && view.result.kind === 'ok' && (
