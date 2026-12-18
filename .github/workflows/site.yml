@@ -46,3 +46,8 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: site
           command: pages deploy dist --project-name=open-dictionary-site --branch=main
+
+      - name: Notify IndexNow
+        working-directory: site
+        continue-on-error: true
+        run: npm run indexnow

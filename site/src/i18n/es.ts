@@ -84,6 +84,7 @@ export const es: Dict = {
     lead: 'Haz una petición GET. No hay nada que instalar ni claves que gestionar.',
     terminal: 'Terminal',
     javascript: 'JavaScript',
+    python: 'Python',
   },
   migration: {
     titleStart: '¿Vienes de',
@@ -114,10 +115,25 @@ export const es: Dict = {
         answer:
           'Sí. Todas las rutas son gratis, sin clave de API, sin registro y sin plan de pago. El único límite es de uso justo: hasta 100 peticiones cada 10 segundos por dirección IP.',
       },
+      lookup: {
+        question: '¿Cómo obtengo la definición de una palabra con la API?',
+        answer:
+          'Haz una petición GET a https://api.opendictionary.dev/api/v2/entries/en/ seguida de la palabra, por ejemplo /api/v2/entries/en/hello. La respuesta es JSON con las definiciones, ejemplos, fonética, sinónimos y antónimos de cada significado.',
+      },
       alternative: {
         question: '¿Puedo usarla en lugar de la Free Dictionary API de dictionaryapi.dev?',
         answer:
           'Sí. La ruta v2 devuelve los mismos campos en el mismo orden que dictionaryapi.dev, así que solo cambias el host. La única diferencia es el 404 de palabras desconocidas, cuyo cuerpo no es JSON.',
+      },
+      audio: {
+        question: '¿La API devuelve pronunciación y audio?',
+        answer:
+          'Sí. La ruta v3 devuelve pronunciaciones IPA agrupadas por acento y unos 115 mil audios de Wikimedia Commons, cada uno con enlaces MP3 y OGG, licencia y autor. La ruta v2 devuelve los mismos audios en el formato de dictionaryapi.dev.',
+      },
+      limit: {
+        question: '¿Cuál es el límite de peticiones?',
+        answer:
+          'Hasta 100 peticiones cada 10 segundos por dirección IP. Por encima de eso la API responde HTTP 429 durante unos segundos. Las respuestas se guardan en caché 24 horas, así que guardar en caché de tu lado te mantiene muy por debajo del límite.',
       },
       source: {
         question: '¿De dónde vienen los datos del diccionario?',
@@ -134,13 +150,30 @@ export const es: Dict = {
         answer:
           'Sí. Todas las respuestas permiten cualquier origen por CORS, así que un fetch simple funciona desde cualquier página sin proxy.',
       },
+      relations: {
+        question: '¿Devuelve sinónimos, antónimos y ejemplos?',
+        answer:
+          'Sí. La ruta v2 devuelve sinónimos, antónimos y un ejemplo por definición. La ruta v3 añade hiperónimos, hipónimos, términos derivados y relacionados, citas y etiquetas de uso en cada acepción.',
+      },
+      commercial: {
+        question: '¿Puedo usar la API en una app comercial?',
+        answer:
+          'Sí. La API es gratis para cualquier proyecto, comercial o no. Los datos del diccionario están bajo CC BY-SA 4.0: da crédito a Wiktionary y comparte bajo la misma licencia los datos del diccionario que adaptes. Cada audio tiene su propia licencia, que viene junto a él.',
+      },
+      dataset: {
+        question: '¿Puedo descargar el diccionario completo?',
+        answer:
+          'Sí. Descarga el volcado en inglés de kaikki.org o genera los mismos archivos JSON con el repositorio de código abierto en GitHub. Hazlo así en lugar de recorrer la API.',
+      },
     },
   },
   docs: {
     title: 'Referencia de la API',
     lead: 'Tres rutas de solo lectura bajo un mismo host. Las respuestas son JSON en UTF-8.',
     toc: 'En esta página',
+    updated: 'Última actualización',
     baseUrl: 'URL base',
+    machine: 'También disponible como <a href="/openapi.json">especificación OpenAPI 3.1</a> y como <a href="/llms-full.txt">texto plano para asistentes de IA</a>, en inglés.',
     example: 'Ejemplo',
     endpoints: {
       title: 'Endpoints',

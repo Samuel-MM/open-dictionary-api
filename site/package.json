@@ -17,7 +17,8 @@
     "check": "astro check && eslint . && vitest run",
     "lint": "eslint .",
     "test": "vitest run",
-    "og": "node scripts/og-image.ts"
+    "og": "node scripts/og-image.ts",
+    "indexnow": "node scripts/indexnow.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

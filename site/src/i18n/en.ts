@@ -82,6 +82,7 @@ export const en = {
     lead: 'Send a GET request. There is nothing to install and no key to manage.',
     terminal: 'Terminal',
     javascript: 'JavaScript',
+    python: 'Python',
   },
   migration: {
     titleStart: 'Coming from',
@@ -112,10 +113,25 @@ export const en = {
         answer:
           'Yes. Every route is free, with no API key, no sign up and no paid plan. The only limit is fair use: up to 100 requests every 10 seconds from each IP address.',
       },
+      lookup: {
+        question: 'How do I get the definition of a word with the API?',
+        answer:
+          'Send a GET request to https://api.opendictionary.dev/api/v2/entries/en/ followed by the word, for example /api/v2/entries/en/hello. The response is JSON with the definitions, examples, phonetics, synonyms and antonyms of each meaning.',
+      },
       alternative: {
         question: 'Can I use it instead of the Free Dictionary API at dictionaryapi.dev?',
         answer:
           'Yes. The v2 route returns the same fields in the same order as dictionaryapi.dev, so you only change the host. The one difference is the 404 for unknown words, whose body is not JSON.',
+      },
+      audio: {
+        question: 'Does the API return pronunciations and audio?',
+        answer:
+          'Yes. The v3 route returns IPA pronunciations grouped by accent and about 115 thousand audio clips from Wikimedia Commons, each with MP3 and OGG links, license and author. The v2 route returns the same audio in the dictionaryapi.dev format.',
+      },
+      limit: {
+        question: 'What is the rate limit?',
+        answer:
+          'Up to 100 requests every 10 seconds from each IP address. Above that the API answers with HTTP 429 for a few seconds. Responses are cached for 24 hours, so caching on your side keeps you well below the limit.',
       },
       source: {
         question: 'Where does the dictionary data come from?',
@@ -132,13 +148,30 @@ export const en = {
         answer:
           'Yes. Every response allows any origin through CORS, so a plain fetch works from any web page without a proxy.',
       },
+      relations: {
+        question: 'Does it return synonyms, antonyms and examples?',
+        answer:
+          'Yes. The v2 route returns synonyms, antonyms and an example for each definition. The v3 route adds hypernyms, hyponyms, derived and related terms, quotations and usage tags for every sense.',
+      },
+      commercial: {
+        question: 'Can I use the API in a commercial app?',
+        answer:
+          'Yes. The API is free for any project, commercial or not. The dictionary data is under CC BY-SA 4.0, so credit Wiktionary and share any dictionary data you adapt under the same license. Each audio file has its own license, returned next to it.',
+      },
+      dataset: {
+        question: 'Can I download the whole dictionary?',
+        answer:
+          'Yes. Download the English dump from kaikki.org, or build the same JSON files with the open source repository on GitHub. Please do that instead of crawling the API.',
+      },
     },
   },
   docs: {
     title: 'API reference',
     lead: 'Three read only routes, all under one host. Responses are JSON in UTF-8.',
     toc: 'On this page',
+    updated: 'Last updated',
     baseUrl: 'Base URL',
+    machine: 'Also available as an <a href="/openapi.json">OpenAPI 3.1 spec</a> and as <a href="/llms-full.txt">plain text for AI assistants</a>.',
     example: 'Example',
     endpoints: {
       title: 'Endpoints',

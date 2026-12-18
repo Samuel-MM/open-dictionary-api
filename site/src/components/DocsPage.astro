@@ -2,10 +2,11 @@
 import CodeBlock from '@/components/CodeBlock.astro';
 import EnglishOnly from '@/components/EnglishOnly.astro';
 import { notFoundExample, translationsExample, v2Example, v3Example, v3Shape } from '@/content/examples';
-import type { Locale } from '@/i18n/routes';
+import { HREFLANG, absoluteUrl, pagePath, type Locale } from '@/i18n/routes';
 import { useTranslations } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { API_ORIGIN } from '@/lib/playground';
+import { SITE_NAME } from '@/lib/site';
 
 interface Props {
   locale: Locale;
@@ -30,12 +31,42 @@ const endpoints = [
   { id: 'translations', path: '/api/v3/translations/en/{word}', text: d.endpoints.translations, example: translationsExample },
 ];
 
+const rootUrl = absoluteUrl('/');
+const docsUrl = absoluteUrl(pagePath(locale, 'docs'));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle',
+      '@id': `${docsUrl}#article`,
+      headline: d.title,
+      description: t.meta.docs.description,
+      url: docsUrl,
+      inLanguage: HREFLANG[locale],
+      proficiencyLevel: 'Beginner',
+      about: { '@type': 'WebAPI', '@id': `${rootUrl}#api`, name: SITE_NAME },
+      isPartOf: { '@type': 'WebSite', '@id': `${rootUrl}#website`, name: SITE_NAME, url: rootUrl },
+      publisher: { '@type': 'Organization', '@id': `${rootUrl}#organization`, name: SITE_NAME, url: rootUrl },
+      license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      hasPart: toc.map((item) => ({ '@type': 'WebPageElement', name: item.title, url: `${docsUrl}#${item.id}` })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.nav.home, item: absoluteUrl(pagePath(locale, 'home')) },
+        { '@type': 'ListItem', position: 2, name: t.nav.docs, item: docsUrl },
+      ],
+    },
+  ],
+};
+
 const h2 = 'display scroll-mt-8 text-[clamp(1.75rem,4.5vw,2.5rem)]';
 const sectionClass = 'flex flex-col gap-5 border-t border-line pt-12';
 const copy = 'prose-copy max-w-[68ch] [&_a]:underline [&_a]:decoration-accent';
 ---
 
-<BaseLayout locale={locale} page="docs" title={t.meta.docs.title} description={t.meta.docs.description}>
+<BaseLayout locale={locale} page="docs" title={t.meta.docs.title} description={t.meta.docs.description} jsonLd={jsonLd}>
   <div class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:pt-16">
     <header class="flex flex-col gap-5">
       <h1 class="display text-[clamp(2.5rem,8vw,4.25rem)]">{d.title}</h1>
@@ -46,6 +77,7 @@ const copy = 'prose-copy max-w-[68ch] [&_a]:underline [&_a]:decoration-accent';
           {API_ORIGIN}
         </code>
       </div>
+      <p class:list={[copy, 'text-sm text-muted']} set:html={d.machine} />
       <EnglishOnly locale={locale} class="max-w-2xl" />
     </header>
 
