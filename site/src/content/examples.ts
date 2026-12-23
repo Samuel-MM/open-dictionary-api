@@ -1,5 +1,16 @@
 export const curlExample = 'curl https://api.opendictionary.dev/api/v2/entries/en/hello';
 
+export const mcpCommand = 'claude mcp add open-dictionary -- npx -y open-dictionary-mcp';
+
+export const mcpConfig = `{
+  "mcpServers": {
+    "open-dictionary": {
+      "command": "npx",
+      "args": ["-y", "open-dictionary-mcp"]
+    }
+  }
+}`;
+
 export const fetchExample = `const response = await fetch('https://api.opendictionary.dev/api/v3/entries/en/hello');
 if (response.ok) {
   const entry = await response.json();

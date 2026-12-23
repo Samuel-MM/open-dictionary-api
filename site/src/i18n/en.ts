@@ -163,6 +163,11 @@ export const en = {
         answer:
           'Yes. Download the English dump from kaikki.org, or build the same JSON files with the open source repository on GitHub. Please do that instead of crawling the API.',
       },
+      mcp: {
+        question: 'Can AI assistants like Claude, Cursor or VS Code use the dictionary?',
+        answer:
+          'Yes. Install the free MCP server with npx open-dictionary-mcp. It gives assistants three tools to define, pronounce and translate English words, and shortens long entries so they fit in the model context.',
+      },
     },
   },
   docs: {
@@ -201,6 +206,12 @@ export const en = {
     cors: {
       title: 'CORS and caching',
       text: 'Responses are <code>application/json; charset=utf-8</code>, allow any origin (<code>Access-Control-Allow-Origin: *</code>) and are cached for 24 hours, so you can call the API straight from the browser.',
+    },
+    mcp: {
+      title: 'MCP server for AI assistants',
+      text: 'The <a href="https://www.npmjs.com/package/open-dictionary-mcp">open-dictionary-mcp</a> package lets Claude, Cursor, VS Code and other MCP clients use the dictionary through three tools: <code>define_word</code>, <code>get_pronunciation</code> and <code>translate_word</code>. It runs on your machine with Node.js 20 or newer, needs no key and shortens long entries so they fit in the model context.',
+      claudeCode: 'Claude Code',
+      config: 'Other clients, in their MCP configuration file',
     },
     license: {
       title: 'License and credits',

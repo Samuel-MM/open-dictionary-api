@@ -33,6 +33,11 @@ describe('llms.txt', () => {
     expect(text).toContain('https://opendictionary.dev/openapi.json');
   });
 
+  it('links the mcp server with its install command', () => {
+    expect(text).toContain('[MCP server](https://www.npmjs.com/package/open-dictionary-mcp)');
+    expect(text).toContain('`claude mcp add open-dictionary -- npx -y open-dictionary-mcp`');
+  });
+
   it('has no html tags and no dashes', () => {
     expect(text).not.toMatch(/<\/?(code|a)\b/);
     expect(text).not.toMatch(dashes);
@@ -40,6 +45,13 @@ describe('llms.txt', () => {
 });
 
 describe('llms-full.txt', () => {
+  it('explains how to install the mcp server', () => {
+    const full = buildLlmsFullTxt();
+
+    expect(full).toContain(`## ${en.docs.mcp.title}`);
+    expect(full).toContain('"args": ["-y", "open-dictionary-mcp"]');
+  });
+
   const text = buildLlmsFullTxt();
 
   it('includes every endpoint, every faq answer and the license', () => {

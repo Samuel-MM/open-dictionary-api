@@ -1,8 +1,18 @@
-import { curlExample, fetchExample, notFoundExample, translationsExample, v2Example, v3Example, v3Shape } from '@/content/examples';
+import {
+  curlExample,
+  fetchExample,
+  mcpCommand,
+  mcpConfig,
+  notFoundExample,
+  translationsExample,
+  v2Example,
+  v3Example,
+  v3Shape,
+} from '@/content/examples';
 import { en } from '@/i18n/en';
 import { absoluteUrl, pagePath } from '@/i18n/routes';
 import { API_ORIGIN, ROUTES } from '@/lib/playground';
-import { GITHUB_URL, SITE_NAME } from '@/lib/site';
+import { GITHUB_URL, MCP_NPM_URL, SITE_NAME } from '@/lib/site';
 
 export function htmlToMarkdown(html: string): string {
   return html
@@ -44,6 +54,7 @@ export function buildLlmsTxt(): string {
     `- [API reference](${docsUrl}): ${en.meta.docs.description}`,
     `- [Full docs in Markdown](${absoluteUrl('/llms-full.txt')}): every endpoint, rule, error and example on one page.`,
     `- [OpenAPI 3.1 spec](${absoluteUrl('/openapi.json')}): machine readable description of every route and response.`,
+    `- [MCP server](${MCP_NPM_URL}): ${htmlToMarkdown(d.mcp.text)} Install with \`${mcpCommand}\`.`,
     '',
     '## Endpoints',
     '',
@@ -123,6 +134,14 @@ export function buildLlmsFullTxt(): string {
     `## ${d.cors.title}`,
     '',
     htmlToMarkdown(d.cors.text),
+    '',
+    `## ${d.mcp.title}`,
+    '',
+    htmlToMarkdown(d.mcp.text),
+    '',
+    fence('bash', mcpCommand),
+    '',
+    fence('json', mcpConfig),
     '',
     `## ${en.how.title}`,
     '',

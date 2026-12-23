@@ -1,7 +1,15 @@
 ---
 import CodeBlock from '@/components/CodeBlock.astro';
 import EnglishOnly from '@/components/EnglishOnly.astro';
-import { notFoundExample, translationsExample, v2Example, v3Example, v3Shape } from '@/content/examples';
+import {
+  mcpCommand,
+  mcpConfig,
+  notFoundExample,
+  translationsExample,
+  v2Example,
+  v3Example,
+  v3Shape,
+} from '@/content/examples';
 import { HREFLANG, absoluteUrl, pagePath, type Locale } from '@/i18n/routes';
 import { useTranslations } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -22,6 +30,7 @@ const toc = [
   { id: 'errors', title: d.errors.title },
   { id: 'fair-use', title: d.fairUse.title },
   { id: 'cors-cache', title: d.cors.title },
+  { id: 'mcp', title: d.mcp.title },
   { id: 'license', title: d.license.title },
 ];
 
@@ -152,6 +161,13 @@ const copy = 'prose-copy max-w-[68ch] [&_a]:underline [&_a]:decoration-accent';
         <section id="cors-cache" class={sectionClass} aria-labelledby="cors-cache-title">
           <h2 id="cors-cache-title" class={h2}>{d.cors.title}</h2>
           <p class={copy} set:html={d.cors.text} />
+        </section>
+
+        <section id="mcp" class={sectionClass} aria-labelledby="mcp-title">
+          <h2 id="mcp-title" class={h2}>{d.mcp.title}</h2>
+          <p class={copy} set:html={d.mcp.text} />
+          <CodeBlock label={d.mcp.claudeCode} code={mcpCommand} lang="bash" />
+          <CodeBlock label={d.mcp.config} code={mcpConfig} lang="json" />
         </section>
 
         <section id="license" class={sectionClass} aria-labelledby="license-title">
