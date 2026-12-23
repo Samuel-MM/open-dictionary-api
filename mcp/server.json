@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Samuel-MM/open-dictionary",
+  "title": "Open Dictionary",
+  "description": "Free English dictionary: definitions, examples, synonyms, pronunciation, audio and translations.",
+  "websiteUrl": "https://opendictionary.dev",
+  "repository": {
+    "url": "https://github.com/Samuel-MM/open-dictionary-api",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "open-dictionary-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

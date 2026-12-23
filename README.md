@@ -296,6 +296,16 @@ Only objects whose content changed are uploaded. The command reads these environ
 | `R2_BUCKET` | Bucket name. Defaults to `open-dictionary-api`. |
 | `PUBLISH_CONCURRENCY` | Parallel uploads. Defaults to `256`. |
 
+## MCP server
+
+`mcp/` holds an [MCP](https://modelcontextprotocol.io) server that lets AI assistants call the API through
+three tools: `define_word`, `get_pronunciation` and `translate_word`. It shortens long entries so they fit in
+a model's context. It has its own `package.json`; see [mcp/README.md](mcp/README.md) for setup.
+
+```bash
+claude mcp add open-dictionary -- npx -y open-dictionary-mcp
+```
+
 ## Website
 
 The documentation site for [opendictionary.dev](https://opendictionary.dev) lives in `site/`. It is a static

@@ -1,0 +1,56 @@
+{
+  "name": "open-dictionary-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the Open Dictionary API: English definitions, pronunciations, audio and translations from Wiktionary, with no API key.",
+  "type": "module",
+  "license": "MIT",
+  "mcpName": "io.github.Samuel-MM/open-dictionary",
+  "homepage": "https://opendictionary.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Samuel-MM/open-dictionary-api.git",
+    "directory": "mcp"
+  },
+  "bugs": "https://github.com/Samuel-MM/open-dictionary-api/issues",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "dictionary",
+    "english-dictionary",
+    "wiktionary",
+    "definitions",
+    "pronunciation",
+    "translations"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "open-dictionary-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "tsc --noEmit && eslint . && vitest run",
+    "prepublishOnly": "npm run check && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
